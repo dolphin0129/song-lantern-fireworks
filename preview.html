@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宋夜·灯火花火 (Song Lantern &amp; Fireworks) 预览</title>
+  <style>
+    :root {
+      --bg: #0D1317;
+      --fg: #EAE4D7;
+      --muted: #8FA4AA;
+      --pri: #E49D4C;
+      --pri-fg: #120E0A;
+      --sidebar: #0A0F13;
+      --card: #151E24;
+      --border: rgba(143, 168, 176, 0.12);
+      --card-border: rgba(228, 157, 76, 0.17);
+      --link: #6BB0A8;
+      --code: #74B5AE;
+      --kw: #74B5AE; --fn: #E8AE64; --str: #89B880; --num: #DE7658; --cmt: #6B7E84;
+    }
+    body.light {
+      --bg: #EFE9DE;
+      --fg: #1E2528;
+      --muted: #5E6B6E;
+      --pri: #A84E24;
+      --pri-fg: #FAF6EF;
+      --sidebar: #E5DDD0;
+      --card: #F6F2EA;
+      --border: rgba(30, 37, 40, 0.11);
+      --card-border: rgba(168, 78, 36, 0.16);
+      --link: #2D6662;
+      --code: #2B615E;
+      --kw: #2A615D; --fn: #965422; --str: #3B6D4A; --num: #B5422B; --cmt: #5E6B6E;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+    .app { display: flex; height: 100vh; width: 100vw; }
+    .sidebar { width: 244px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 18px 14px; display: flex; flex-direction: column; gap: 9px; z-index: 10; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+    .brand img { width: 30px; height: 30px; }
+    .label { font-size: 11px; color: var(--muted); margin-top: 8px; padding-left: 4px; }
+    .btn { border: 1px solid var(--card-border); background: var(--card); color: var(--fg); border-radius: 10px; padding: 8px 12px; font-size: 13px; cursor: pointer; text-align: left; }
+    .btn.active { background: var(--pri); color: var(--pri-fg); border-color: transparent; font-weight: 600; }
+    .stage { position: relative; flex: 1; overflow: hidden; background: var(--bg); }
+    .wp-home {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.96; pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, rgba(0,0,0,0) 85%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, rgba(0,0,0,0) 85%, rgba(0,0,0,0) 100%);
+    }
+    .wp-chat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.86; pointer-events: none; }
+    .wp-col { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(820px, calc(100% - 48px)); height: 100%; object-fit: fill; opacity: 0.84; pointer-events: none; }
+    .home-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; }
+    .home-pill { padding: 12px 26px; border-radius: 16px; background: color-mix(in srgb, var(--card) 72%, transparent); border: 1px solid var(--card-border); backdrop-filter: blur(12px); font-size: 20px; font-weight: 500; }
+    .composer { background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--card-border); border-radius: 16px; padding: 14px 18px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(10px); }
+    .home-composer { width: min(680px, 92%); }
+    .send { background: var(--pri); color: var(--pri-fg); border: none; border-radius: 999px; padding: 6px 15px; font-size: 12px; font-weight: 600; }
+    .chat-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; height: 100%; padding: 36px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .messages { display: flex; flex-direction: column; gap: 18px; }
+    .user-bubble { align-self: flex-end; background: var(--card); border: 1px solid var(--card-border); padding: 10px 16px; border-radius: 14px; font-size: 14px; }
+    .prose { font-size: 14.5px; line-height: 1.75; }
+    .prose code { color: var(--code); background: rgba(128,128,128,0.12); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+    pre.code { background: color-mix(in srgb, var(--card) 68%, transparent); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.65; font-family: "Cascadia Code", Consolas, monospace; }
+    .kw{color:var(--kw)} .fn{color:var(--fn)} .str{color:var(--str)} .num{color:var(--num)} .cmt{color:var(--cmt);font-style:italic}
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><img src="./assets/logo.svg" alt="宋夜·灯火花火" /><span>宋夜·灯火花火</span></div>
+      <div class="label">配色模式</div>
+      <button id="btnDark" class="btn active" onclick="setMode('dark')">暗色主推 · 雨夜花火</button>
+      <button id="btnLight" class="btn" onclick="setMode('light')">浅色副选 · 暮烟灯影</button>
+      <div class="label">界面视图</div>
+      <button id="btnHome" class="btn active" onclick="setView('home')">Home · 亭灯与花火</button>
+      <button id="btnChat" class="btn" onclick="setView('chat')">Chat · 青纱红枫对话</button>
+    </aside>
+    <main class="stage">
+      <img id="wpHome" class="wp-home" src="./assets/home-dark.jpg" alt="home" />
+      <img id="wpChat" class="wp-chat hidden" src="./assets/chat-dark.jpg" alt="chat" />
+      <img id="wpCol" class="wp-col hidden" src="./assets/column-dark.svg" alt="column" />
+
+      <div id="viewHome" class="home-content">
+        <div class="home-pill">东风夜放花千树，今夜构建何物？</div>
+        <div class="composer home-composer">
+          <span style="color:var(--muted)">Ask anything, @ to mention, / for actions</span>
+          <button class="send">开始</button>
+        </div>
+      </div>
+
+      <div id="viewChat" class="chat-content hidden">
+        <div class="messages">
+          <div class="user-bubble">展示宋夜·灯火花火的对话界面与代码高亮</div>
+          <div class="prose">
+            <p>
+              由 Nano Banana 生成的实景 <code>chat-dark.jpg</code> 将青纱暖灯与秋枫红叶收束在左右两侧，
+              正中保留深沉静谧的雨夜黛墨 <code>#0D1317</code>，长对话与代码阅读清晰护眼。
+            </p>
+            <pre class="code"><span class="cmt">// 宋夜·灯火花火 Prism 语法高亮</span>
+<span class="kw">export function</span> <span class="fn">lightLanterns</span>(count: <span class="fn">number</span> = <span class="num">2</span>) {
+  <span class="kw">const</span> scene = <span class="str">"雨夜水榭 · 金色花火"</span>;
+  <span class="kw">return</span> { scene, count, glow: <span class="num">0.96</span> };
+}</pre>
+          </div>
+        </div>
+        <div class="composer">
+          <span style="color:var(--muted)">Ask anything, @ to mention, / for actions</span>
+          <button class="send">发送</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    let mode = 'dark', view = 'home';
+    function render() {
+      document.body.classList.toggle('light', mode === 'light');
+      document.getElementById('btnDark').classList.toggle('active', mode === 'dark');
+      document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+      document.getElementById('btnHome').classList.toggle('active', view === 'home');
+      document.getElementById('btnChat').classList.toggle('active', view === 'chat');
+      document.getElementById('wpHome').src = `./assets/home-${mode}.jpg`;
+      document.getElementById('wpChat').src = `./assets/chat-${mode}.jpg`;
+      document.getElementById('wpCol').src = `./assets/column-${mode}.svg`;
+      const isHome = view === 'home';
+      document.getElementById('wpHome').classList.toggle('hidden', !isHome);
+      document.getElementById('viewHome').classList.toggle('hidden', !isHome);
+      document.getElementById('wpChat').classList.toggle('hidden', isHome);
+      document.getElementById('wpCol').classList.toggle('hidden', isHome);
+      document.getElementById('viewChat').classList.toggle('hidden', isHome);
+    }
+    function setMode(m){ mode = m; render(); }
+    function setView(v){ view = v; render(); }
+  </script>
+</body>
+</html>

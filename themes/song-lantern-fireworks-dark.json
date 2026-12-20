@@ -1,0 +1,69 @@
+{
+  // 宋夜·灯火花火 · 暗色主推「雨夜亭灯 · 花火映波」
+  // Nano Banana 电影级实景壁纸 + 暗青黑侧栏 + 灯笼琥珀金主强调 + 青纱天青代码高亮
+  "id": "song-lantern-fireworks-dark",
+  "label": "宋夜·灯火花火",
+  "mode": "dark",
+  "seeds": {
+    // 核心语义色（6 位不透明 hex）
+    "background": "#0D1317",
+    "foreground": "#EAE4D7",
+    "primary": "#E49D4C",
+    "primaryForeground": "#120E0A",
+    "codeForeground": "#74B5AE",
+
+    // 表面层、暖灯细框与语义色
+    "sidebar": "#0A0F13",
+    "card": "#151E24",
+    "homeGlow": "#E49D4C26",
+    "border": "#8FA8B01E",
+    "cardBorder": "#E49D4C2B",
+    "link": "#6BB0A8",
+    "success": "#7DA876",
+    "warning": "#E8AA56",
+    "error": "#D65E44",
+
+    // 强对比度覆盖（Strong Contrast）
+    "sidebarStrong": "#070B0E",
+    "cardStrong": "#1B262E",
+    "borderStrong": "#8FA8B038",
+    "cardBorderStrong": "#E49D4C4A"
+  },
+  "syntax": {
+    "comment": "#6B7E84",
+    "punctuation": "#92A4AA",
+    "property": "#7ABCB5",
+    "deleted": "#D65E44",
+    "inserted": "#89B880",
+    "tag": "#DE7658",
+    "constant": "#DE7658",
+    "number": "#DE7658",
+    "string": "#89B880",
+    "attrName": "#E49D4C",
+    "builtin": "#74B5AE",
+    "operator": "#C9AD82",
+    "variable": "#EAE4D7",
+    "attrValue": "#89B880",
+    "keyword": "#74B5AE",
+    "function": "#E8AE64",
+    "className": "#E8AE64",
+    "regex": "#D49072"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-dark.jpg",
+      "rendering": "auto",
+      "opacity": 0.86
+    },
+    "chatColumn": {
+      "src": "assets/column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.84
+    }
+  }
+}

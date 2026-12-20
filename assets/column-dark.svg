@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Soft dark reading veil ensuring crisp text & code legibility over cinematic chat wallpaper -->
+    <linearGradient id="colScrimDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D1317" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="#0D1317" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0D1317" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="amberEdgeDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E49D4C" stop-opacity="0.06"/>
+      <stop offset="15%" stop-color="#E49D4C" stop-opacity="0.24"/>
+      <stop offset="85%" stop-color="#E49D4C" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#E49D4C" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="celadonEdgeDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#74B5AE" stop-opacity="0.04"/>
+      <stop offset="20%" stop-color="#74B5AE" stop-opacity="0.16"/>
+      <stop offset="80%" stop-color="#74B5AE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#74B5AE" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="0" width="988" height="1000" fill="url(#colScrimDark)"/>
+  <line x1="4" y1="0" x2="4" y2="1000" stroke="url(#amberEdgeDark)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  <line x1="9" y1="0" x2="9" y2="1000" stroke="url(#celadonEdgeDark)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
+  <line x1="996" y1="0" x2="996" y2="1000" stroke="url(#amberEdgeDark)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+  <line x1="991" y1="0" x2="991" y2="1000" stroke="url(#celadonEdgeDark)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
+</svg>

@@ -1,0 +1,69 @@
+{
+  // 宋夜·灯火花火 · 浅色副选「暮烟灯影 · 宣纸晴岚」
+  // Nano Banana 暮烟水榭实景绘画 + 暖宣纸底色 + 暖灯琥珀赭主色 + 深天青代码高亮
+  "id": "song-lantern-fireworks-light",
+  "label": "宋夜·灯火花火",
+  "mode": "light",
+  "seeds": {
+    // 核心语义色（6 位不透明 hex）
+    "background": "#EFE9DE",
+    "foreground": "#1E2528",
+    "primary": "#A84E24",
+    "primaryForeground": "#FAF6EF",
+    "codeForeground": "#2B615E",
+
+    // 表面层、木格细框与语义色
+    "sidebar": "#E5DDD0",
+    "card": "#F6F2EA",
+    "homeGlow": "#D89A542A",
+    "border": "#1E25281C",
+    "cardBorder": "#A84E2429",
+    "link": "#2D6662",
+    "success": "#3B6D4A",
+    "warning": "#965B1C",
+    "error": "#B53E2A",
+
+    // 强对比度覆盖（Strong Contrast）
+    "sidebarStrong": "#DBD1C0",
+    "cardStrong": "#FBF9F4",
+    "borderStrong": "#1E252836",
+    "cardBorderStrong": "#A84E2448"
+  },
+  "syntax": {
+    "comment": "#5E6B6E",
+    "punctuation": "#4F5B5E",
+    "property": "#2A615D",
+    "deleted": "#B53E2A",
+    "inserted": "#3B6D4A",
+    "tag": "#B5422B",
+    "constant": "#B5422B",
+    "number": "#B5422B",
+    "string": "#3B6D4A",
+    "attrName": "#965B1C",
+    "builtin": "#2A615D",
+    "operator": "#73543A",
+    "variable": "#1E2528",
+    "attrValue": "#3B6D4A",
+    "keyword": "#2A615D",
+    "function": "#965422",
+    "className": "#965422",
+    "regex": "#9E5E38"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.jpg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.jpg",
+      "rendering": "auto",
+      "opacity": 0.88
+    },
+    "chatColumn": {
+      "src": "assets/column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.82
+    }
+  }
+}

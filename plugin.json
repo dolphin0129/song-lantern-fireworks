@@ -1,0 +1,13 @@
+{
+  "name": "song-lantern-fireworks",
+  "displayName": "宋夜·灯火花火 (Song Lantern & Fireworks)",
+  "version": "1.0.0",
+  "description": "由 Nano Banana 实景光影生成的宋代雨夜灯笼花火主题插件：融合水榭飞檐暖灯、夜空金色花火、青纱木格栅与秋枫渔火，提供电影质感暗色主推与暮烟宣纸浅色双模式。",
+  "repository": "https://github.com/dolphin0129/song-lantern-fireworks",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "调高或调低宋夜·灯火花火主题的聊天背景壁纸透明度",
+    "微调暗色模式灯笼琥珀金主色或青纱代码高亮亮度",
+    "重新用 Nano Banana 生成一张更浓郁或更克制的花火首页壁纸"
+  ]
+}
